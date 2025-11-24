@@ -1,0 +1,10 @@
+const express=require('express');
+const route=express.Router();
+const {getJob,getJobs,CreateJob,UpdateJob,deleteJob,showStats}=require('../../../controllers/jobs');
+route.post('/',CreateJob);
+route.get('/',getJobs);
+route.get('/stats',showStats);
+route.get('/:id',getJob);
+route.patch('/:id',UpdateJob);
+route.delete('/:id',deleteJob);
+module.exports=route;
